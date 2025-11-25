@@ -1,0 +1,223 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ScadaMauiApp.MainPage"
+             BackgroundColor="#0F172A">
+
+    <Grid RowDefinitions="Auto,*,Auto" Padding="0">
+
+        <!-- Header -->
+        <Frame Grid.Row="0" 
+               Padding="20,50,20,20"
+               BackgroundColor="#1E293B"
+               CornerRadius="0"
+               HasShadow="False">
+            <VerticalStackLayout Spacing="8">
+                <Label Text="⚡ SCADA SYSTEM"
+                       FontSize="28"
+                       FontAttributes="Bold"
+                       TextColor="#38BDF8"
+                       HorizontalOptions="Center"/>
+
+                <Label Text="Industrial Monitoring Platform"
+                       FontSize="13"
+                       TextColor="#94A3B8"
+                       HorizontalOptions="Center"/>
+
+                <HorizontalStackLayout HorizontalOptions="Center" Spacing="8" Margin="0,12,0,0">
+                    <Frame Padding="12,8" 
+                           BackgroundColor="#10B981" 
+                           CornerRadius="20"
+                           HasShadow="False">
+                        <Label Text="● ONLINE" 
+                               TextColor="White" 
+                               FontSize="11"
+                               FontAttributes="Bold"/>
+                    </Frame>
+
+                    <Label x:Name="LastUpdateLabel"
+                           Text="Updated now"
+                           FontSize="11"
+                           TextColor="#64748B"
+                           VerticalOptions="Center"/>
+                </HorizontalStackLayout>
+            </VerticalStackLayout>
+        </Frame>
+
+        <!-- Content -->
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Padding="16" Spacing="16">
+
+                <!-- Refresh Button -->
+                <Button Text="REFRESH DATA"
+                        Clicked="OnRefreshClicked"
+                        BackgroundColor="#3B82F6"
+                        TextColor="White"
+                        FontSize="15"
+                        FontAttributes="Bold"
+                        CornerRadius="12"
+                        HeightRequest="54"
+                        Shadow="{Shadow Brush=#3B82F6, Offset='0,4', Radius=12, Opacity=0.3}"/>
+
+                <!-- Loading Indicator -->
+                <Frame IsVisible="{Binding Source={x:Reference LoadingIndicator}, Path=IsVisible}"
+                       Padding="20"
+                       BackgroundColor="#1E293B"
+                       CornerRadius="12"
+                       HasShadow="False">
+                    <HorizontalStackLayout Spacing="12" HorizontalOptions="Center">
+                        <ActivityIndicator x:Name="LoadingIndicator"
+                                         IsRunning="False"
+                                         IsVisible="False"
+                                         Color="#38BDF8"
+                                         WidthRequest="24"
+                                         HeightRequest="24"/>
+                        <Label x:Name="StatusLabel"
+                               Text="Loading..."
+                               TextColor="#94A3B8"
+                               FontSize="14"
+                               VerticalOptions="Center"/>
+                    </HorizontalStackLayout>
+                </Frame>
+
+                <!-- Real-time Variables -->
+                <Label Text="REAL-TIME MONITORING"
+                       FontSize="16"
+                       FontAttributes="Bold"
+                       TextColor="White"
+                       Margin="0,8,0,0"/>
+
+                <CollectionView x:Name="ReadingsCollection"
+                              SelectionMode="None">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Frame Margin="0,0,0,12"
+                                   Padding="20"
+                                   BackgroundColor="#1E293B"
+                                   BorderColor="Transparent"
+                                   CornerRadius="16"
+                                   HasShadow="False">
+                                <Grid RowDefinitions="Auto,Auto,Auto" 
+                                      ColumnDefinitions="*,Auto"
+                                      RowSpacing="8">
+
+                                    <!-- Variable Name & Status -->
+                                    <Label Grid.Row="0" Grid.Column="0"
+                                           Text="{Binding VariableName}"
+                                           FontSize="15"
+                                           FontAttributes="Bold"
+                                           TextColor="White"/>
+
+                                    <Frame Grid.Row="0" Grid.Column="1"
+                                           Padding="8,4"
+                                           BackgroundColor="#10B981"
+                                           CornerRadius="6"
+                                           HasShadow="False">
+                                        <Label Text="{Binding Quality}"
+                                               FontSize="10"
+                                               FontAttributes="Bold"
+                                               TextColor="White"/>
+                                    </Frame>
+
+                                    <!-- Value Display -->
+                                    <HorizontalStackLayout Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2"
+                                                          Spacing="8">
+                                        <Label Text="{Binding Value, StringFormat='{0:F2}'}"
+                                               FontSize="36"
+                                               FontAttributes="Bold"
+                                               TextColor="#38BDF8"/>
+                                        <Label Text="{Binding Unit}"
+                                               FontSize="18"
+                                               TextColor="#64748B"
+                                               VerticalOptions="End"
+                                               Margin="0,0,0,4"/>
+                                    </HorizontalStackLayout>
+
+                                    <!-- Timestamp -->
+                                    <Label Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2"
+                                           Text="{Binding Timestamp, StringFormat='Last update: {0:HH:mm:ss}'}"
+                                           FontSize="11"
+                                           TextColor="#475569"/>
+                                </Grid>
+                            </Frame>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+
+                <!-- Control Panel -->
+                <Label Text="MOTOR CONTROL"
+                       FontSize="16"
+                       FontAttributes="Bold"
+                       TextColor="White"
+                       Margin="0,16,0,0"/>
+
+                <Frame Padding="20"
+                       BackgroundColor="#1E293B"
+                       BorderColor="Transparent"
+                       CornerRadius="16"
+                       HasShadow="False">
+                    <VerticalStackLayout Spacing="16">
+
+                        <Label Text="Set Motor Speed"
+                               FontSize="14"
+                               TextColor="#94A3B8"/>
+
+                        <Frame Padding="0"
+                               BackgroundColor="#0F172A"
+                               BorderColor="#334155"
+                               CornerRadius="12"
+                               HasShadow="False">
+                            <Entry x:Name="VelocityEntry"
+                                   Placeholder="Enter speed (0-3000 RPM)"
+                                   PlaceholderColor="#475569"
+                                   TextColor="White"
+                                   FontSize="16"
+                                   Keyboard="Numeric"
+                                   Margin="16,12"/>
+                        </Frame>
+
+                        <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                            <Button Grid.Column="0"
+                                    Text="STOP"
+                                    Clicked="OnStopMotorClicked"
+                                    BackgroundColor="#DC2626"
+                                    TextColor="White"
+                                    FontSize="14"
+                                    FontAttributes="Bold"
+                                    CornerRadius="10"
+                                    HeightRequest="48"/>
+
+                            <Button Grid.Column="1"
+                                    Text="⚡ SEND"
+                                    Clicked="OnSendCommandClicked"
+                                    BackgroundColor="#10B981"
+                                    TextColor="White"
+                                    FontSize="14"
+                                    FontAttributes="Bold"
+                                    CornerRadius="10"
+                                    HeightRequest="48"/>
+                        </Grid>
+                    </VerticalStackLayout>
+                </Frame>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- Bottom Info Bar -->
+        <Frame Grid.Row="2"
+               Padding="16,12"
+               BackgroundColor="#1E293B"
+               CornerRadius="0"
+               HasShadow="False">
+            <HorizontalStackLayout HorizontalOptions="Center" Spacing="8">
+                <Label Text="📡"
+                       FontSize="14"/>
+                <Label Text="192.168.0.215:5002"
+                       FontSize="12"
+                       TextColor="#64748B"/>
+            </HorizontalStackLayout>
+        </Frame>
+
+    </Grid>
+
+</ContentPage>
