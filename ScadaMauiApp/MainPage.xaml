@@ -13,7 +13,7 @@
                CornerRadius="0"
                HasShadow="False">
             <VerticalStackLayout Spacing="8">
-                <Label Text="⚡ SCADA SYSTEM"
+                <Label Text="SCADA SYSTEM"
                        FontSize="28"
                        FontAttributes="Bold"
                        TextColor="#38BDF8"
@@ -188,7 +188,7 @@
                                     HeightRequest="48"/>
 
                             <Button Grid.Column="1"
-                                    Text="⚡ SEND"
+                                    Text="SEND"
                                     Clicked="OnSendCommandClicked"
                                     BackgroundColor="#10B981"
                                     TextColor="White"
@@ -210,7 +210,7 @@
                CornerRadius="0"
                HasShadow="False">
             <HorizontalStackLayout HorizontalOptions="Center" Spacing="8">
-                <Label Text="📡"
+                <Label Text=""
                        FontSize="14"/>
                 <Label Text="192.168.0.215:5002"
                        FontSize="12"
